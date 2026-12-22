@@ -1,0 +1,32 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firebase Learning</title>
+  </head>
+  <body>
+    <h1>Firebase Learning</h1>
+  </body>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC8vYPde0WW8o4_SfnJjYae8FCMYPBbz0c",
+      authDomain: "firestore-learning-77de1.firebaseapp.com",
+      projectId: "firestore-learning-77de1",
+      storageBucket: "firestore-learning-77de1.firebasestorage.app",
+      messagingSenderId: "733370026018",
+      appId: "1:733370026018:web:62e528930f1ac044ade27b",
+    };
+
+    const app = initializeApp(firebaseConfig);
+
+    const db = getFirestore(app);
+
+    console.log(db);
+  </script>
+</html>
