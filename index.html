@@ -1,32 +1,94 @@
 <!doctype html>
-
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Firebase Learning</title>
+
+    <!-- Internal CSS -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f0f4f8;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .container {
+        background: white;
+        width: 90%;
+        max-width: 500px;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        color: #2563eb;
+        margin-bottom: 30px;
+        font-size: 26px;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+      }
+
+      button {
+        padding: 13px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+    </style>
   </head>
+
   <body>
-    <h1>Firebase Learning</h1>
+    <div class="container">
+      <h1>Student List (Firebase CRUD)</h1>
+
+      <form id="student-form">
+        <input type="text" id="name" placeholder="Student Name" required />
+
+        <input type="number" id="age" placeholder="Age" required />
+
+        <button type="submit" id="save-btn">Add Student</button>
+      </form>
+    </div>
+
+    <script src="./app.js" type="module"></script>
   </body>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-    import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyC8vYPde0WW8o4_SfnJjYae8FCMYPBbz0c",
-      authDomain: "firestore-learning-77de1.firebaseapp.com",
-      projectId: "firestore-learning-77de1",
-      storageBucket: "firestore-learning-77de1.firebasestorage.app",
-      messagingSenderId: "733370026018",
-      appId: "1:733370026018:web:62e528930f1ac044ade27b",
-    };
-
-    const app = initializeApp(firebaseConfig);
-
-    const db = getFirestore(app);
-
-    console.log(db);
-  </script>
 </html>
