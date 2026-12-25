@@ -1,94 +1,91 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Firebase Learning</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
 
-    <!-- Internal CSS -->
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, sans-serif;
-      }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-      body {
-        background: #f0f4f8;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
 
-      .container {
-        background: white;
-        width: 90%;
-        max-width: 500px;
-        padding: 35px;
-        border-radius: 15px;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-      }
+.container {
+    background: white;
+    width: 350px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
 
-      h1 {
-        text-align: center;
-        color: #2563eb;
-        margin-bottom: 30px;
-        font-size: 26px;
-      }
+h2 {
+    text-align: center;
+    color: #312e81;
+    margin-bottom: 25px;
+}
 
-      form {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-      }
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
 
-      input {
-        width: 100%;
-        padding: 13px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        font-size: 16px;
-        outline: none;
-      }
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
 
-      input:focus {
-        border-color: #2563eb;
-        box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
-      }
+button {
+    width: 100%;
+    padding: 12px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-      button {
-        padding: 13px;
-        background: #2563eb;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
-        transition: 0.3s;
-      }
+button:hover {
+    background: #3730a3;
+}
 
-      button:hover {
-        background: #1d4ed8;
-      }
-    </style>
-  </head>
+</style>
+<body>
 
-  <body>
     <div class="container">
-      <h1>Student List (Firebase CRUD)</h1>
+        <h1>Student Form (Firebase CRUD )</h1>
+        <form id="Student-Form">
+            
+            <input type="text" id="name" placeholder="Enter your name" required/>
 
-      <form id="student-form">
-        <input type="text" id="name" placeholder="Student Name" required />
+            <input type="number" id="age" placeholder="Enter your age" required/>
 
-        <input type="number" id="age" placeholder="Age" required />
-
-        <button type="submit" id="save-btn">Add Student</button>
-      </form>
+            <button type="button" id="save-btn">
+                Add Student
+            </button>
+        </form>
     </div>
 
-    <script src="./app.js" type="module"></script>
-  </body>
+<script src="./app.js" type="module"></script>
+
+</body>
+
+
 </html>

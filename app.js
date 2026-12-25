@@ -17,31 +17,17 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const studentForm = document.getElementById("student-form");
+const saveBtn = document.getElementById("save-btn");
 const nameInput = document.getElementById("name");
 const ageInput = document.getElementById("age");
-const saveBtn = document.getElementById("save-btn");
 
-studentForm.addEventListener("submit", async (e) => {
-  e.preventDefault(); // Page reload မဖြစ်အောင် တားမယ်
-
+saveBtn.addEventListener("click", () => {
   const userData = {
-    name: nameInput.value.trim(),
-    age: Number(ageInput.value),
+    name: nameInput.value,
+    age: parseInt(ageInput.value),
   };
 
-  try {
-    saveBtn.disabled = true;
-    const usersCollection = collection(db, "users");
-    const docRef = await addDoc(usersCollection, userData);
-
-    console.log("Saved with ID:", docRef.id);
-    alert("Student added successfully!");
-    studentForm.reset();
-  } catch (error) {
-    console.error("Error adding document:", error);
-    alert("Failed to save: " + error.message);
-  } finally {
-    saveBtn.disabled = false;
-  }
+  addDoc(collection(db, "users"), userData);
+  nameInput.value = "";
+  ageInput.value = "";
 });
